@@ -212,16 +212,6 @@ npm run build
 npm start
 ```
 
-### Deploy to Vercel
-
-1. Push this repository to GitHub.
-2. In the Vercel dashboard: **Add New → Project → Import** your repository.
-3. Vercel auto-detects Next.js — click **Deploy**. No environment variables
-   or extra configuration required.
-
-> **Note:** the DNS Lookup and TLS checks require outbound network access,
-> which Vercel functions have by default. If you self-host behind an egress
-> proxy, allow `cloudflare-dns.com` and `dns.google`.
 
 ## Responsible Use
 
