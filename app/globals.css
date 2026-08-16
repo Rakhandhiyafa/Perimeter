@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* palette (RGB triplets for Tailwind alpha support) */
+  --c-ink: 10 14 26;
+  --c-paper: 232 238 246;
+  --c-fog: 157 176 199;
+  --c-amber: 242 180 65;
+  --c-cyanix: 90 184 214;
+  --c-ok: 92 196 137;
+  --c-warn: 229 165 75;
+  --c-bad: 224 108 108;
+  --c-glassline: 255 255 255;
+
+  /* glass surfaces */
+  --bg-body: #0a0e1a;
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-inner: rgba(0, 0, 0, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-strong: rgba(255, 255, 255, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --field-bg: rgba(0, 0, 0, 0.3);
+  --field-bg-focus: rgba(0, 0, 0, 0.4);
+  --blob-opacity: 1;
+}
+
+html.light {
+  color-scheme: light;
+  --c-ink: 244 246 250;
+  --c-paper: 22 32 46;
+  --c-fog: 84 100 122;
+  --c-amber: 176 118 16;
+  --c-cyanix: 22 122 156;
+  --c-ok: 26 138 78;
+  --c-warn: 176 112 20;
+  --c-bad: 190 56 56;
+  --c-glassline: 20 30 50;
+
+  --bg-body: #e9edf5;
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-inner: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(20, 30, 50, 0.12);
+  --glass-border-strong: rgba(20, 30, 50, 0.18);
+  --glass-shadow: 0 8px 32px rgba(30, 45, 80, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --field-bg: rgba(255, 255, 255, 0.7);
+  --field-bg-focus: rgba(255, 255, 255, 0.95);
+  --blob-opacity: 0.7;
+}
+
+body {
+  background: var(--bg-body);
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Ambient gradient blobs behind the glass */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--blob-opacity);
+  background:
+    radial-gradient(600px 400px at 15% 0%, rgba(242, 180, 65, 0.13), transparent 70%),
+    radial-gradient(700px 500px at 85% 20%, rgba(90, 184, 214, 0.14), transparent 70%),
+    radial-gradient(600px 500px at 50% 100%, rgba(140, 100, 220, 0.12), transparent 70%);
+}
+
+.panel {
+  @apply backdrop-blur-xl rounded-2xl border;
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.panel-inner {
+  @apply rounded-xl border;
+  background: var(--glass-inner);
+  border-color: var(--glass-border);
+}
+
+.field {
+  @apply backdrop-blur rounded-xl px-3 py-2 border font-mono text-sm text-paper
+    placeholder:text-fog/40 w-full focus:outline-none focus:border-amber/70 transition-colors;
+  background: var(--field-bg);
+  border-color: var(--glass-border-strong);
+}
+.field:focus { background: var(--field-bg-focus); }
+
+.btn-primary {
+  @apply bg-gradient-to-b from-[#f2b441] to-[#d99a26] text-[#0a0e1a] font-display font-semibold
+    rounded-xl px-4 py-2 text-sm shadow-[0_4px_16px_rgba(242,180,65,0.25)]
+    hover:brightness-110 active:brightness-95 transition
+    disabled:opacity-50 disabled:cursor-not-allowed
+    focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyanix;
+}
+
+.btn-ghost {
+  @apply backdrop-blur border rounded-xl px-3 py-2 text-sm text-fog
+    hover:text-paper transition
+    focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyanix;
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+.btn-ghost:hover { background: var(--field-bg); }
+
+.tab {
+  @apply px-4 py-2 rounded-xl font-display text-sm text-fog border border-transparent
+    hover:text-paper transition
+    focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyanix;
+}
+.tab-active {
+  @apply text-amber backdrop-blur-xl;
+  background: var(--glass-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: inset 0 1px 0 var(--glass-border);
+}
+
+.chip {
+  @apply border rounded-full px-3 py-1 font-mono text-xs text-fog
+    hover:text-paper transition cursor-pointer;
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+.chip:hover { background: var(--field-bg); }
+
+.icon-btn {
+  @apply p-2 rounded-xl border text-fog hover:text-paper transition
+    focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyanix;
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+.kv-label { @apply text-[11px] uppercase tracking-widest text-fog; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---- Print / Export PDF ---- */
+@media print {
+  body { background: #fff !important; }
+  body::before { display: none; }
+  body, .panel, .panel *, .panel-inner, .panel-inner * {
+    color: #111 !important;
+    background: #fff !important;
+    border-color: #d5d9e2 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    text-shadow: none !important;
+  }
+  .no-print { display: none !important; }
+  .panel { border: 1px solid #c9ced9 !important; break-inside: avoid; }
+  pre { border: 1px solid #c9ced9 !important; }
+}
